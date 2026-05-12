@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sticker Booth · icons4u
 
-## Getting Started
+App web mobile-first onde colaboradores da icons4u tiram uma foto e geram uma figurinha no estilo Panini clássico de Copa do Mundo. Todas as figurinhas vão para uma galeria coletiva da agência.
 
-First, run the development server:
+---
+
+## Stack
+
+- **Framework**: Next.js (App Router) + TypeScript
+- **Estilos**: Tailwind CSS + shadcn/ui
+- **Renderização do card**: Konva.js (`react-konva`)
+- **Backend (futuro)**: Supabase (auth + storage + database)
+- **Deploy**: Vercel (HTTPS obrigatório para câmera)
+
+---
+
+## Como rodar localmente
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000) — redireciona para `/preview`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Para testar câmera (Fase 2+), use HTTPS:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev -- --experimental-https
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Estrutura de pastas
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+app/
+  (auth)/login/        ← autenticação (Fase 3)
+  (app)/
+    preview/           ← Fase 1: validação visual
+    create/            ← Fase 2: câmera + formulário
+    gallery/           ← Fase 4: galeria coletiva
+  actions/             ← server actions
+  api/
+components/
+  ui/                  ← shadcn
+  sticker/             ← StickerCard, StickerForm
+  camera/              ← CameraCapture (Fase 2)
+lib/
+  supabase/            ← client, server, middleware (Fase 3)
+hooks/
+types/
+docs/
+  references/          ← imagens de referência Panini
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Roadmap
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Fase | Status | Descrição |
+|------|--------|-----------|
+| 1 | ✅ Feito | Card estático com Konva — validação visual |
+| 2 | ⏳ Próxima | Câmera + formulário (name, cargo, cor, número) |
+| 3 | 🔜 | Supabase (auth @icons4u.com.br + storage) |
+| 4 | 🔜 | Galeria coletiva com filtros |
+| 5 | 🔜 | Share Instagram/WhatsApp, download PNG, animação |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Deploy
+
+1. Crie um projeto em [vercel.com](https://vercel.com)
+2. Conecte o repositório
+3. Configure as variáveis de ambiente do Supabase (Fase 3+)
+4. Pronto — URL pública com HTTPS automático
